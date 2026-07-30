@@ -6,6 +6,7 @@
 <title>Student Registration</title>
 
 <style>
+
 body{
     margin:0;
     padding:0;
@@ -38,7 +39,8 @@ label{
     font-weight:bold;
 }
 
-input,select{
+input,
+select{
     width:100%;
     padding:10px;
     border:1px solid #ccc;
@@ -46,6 +48,7 @@ input,select{
     font-size:15px;
     box-sizing:border-box;
 }
+
 .radio-group{
     display:flex;
     gap:25px;
@@ -79,6 +82,7 @@ button{
 button:hover{
     background:#0056b3;
 }
+
 </style>
 
 </head>
@@ -91,9 +95,11 @@ button:hover{
 
 <form th:action="@{/student/save}" method="post">
 
+    <!-- Name -->
 
     <div class="row">
         <label>Name</label>
+
         <input type="text"
                name="name"
                placeholder="Enter Student Name"
@@ -103,8 +109,11 @@ button:hover{
     </div>
 
 
+    <!-- Date of Birth -->
+
     <div class="row">
         <label>Date of Birth</label>
+
         <input type="date"
                name="dob"
                max="2026-07-18"
@@ -112,31 +121,42 @@ button:hover{
     </div>
 
 
-  <div class="row">
+    <!-- Gender -->
 
-    <label>Gender</label>
+    <div class="row">
 
-    <div class="radio-group">
+        <label>Gender</label>
 
-        <label class="radio-option">
-            <input type="radio" name="gender" value="Male" required>
-            Male
-        </label>
+        <div class="radio-group">
 
-        <label class="radio-option">
-            <input type="radio" name="gender" value="Female">
-            Female
-        </label>
+            <label class="radio-option">
+                <input type="radio"
+                       name="gender"
+                       value="Male"
+                       required>
+                Male
+            </label>
 
-        <label class="radio-option">
-            <input type="radio" name="gender" value="Other">
-            Other
-        </label>
+            <label class="radio-option">
+                <input type="radio"
+                       name="gender"
+                       value="Female">
+                Female
+            </label>
+
+            <label class="radio-option">
+                <input type="radio"
+                       name="gender"
+                       value="Other">
+                Other
+            </label>
+
+        </div>
 
     </div>
 
-</div>
 
+    <!-- Place -->
 
     <div class="row">
 
@@ -144,44 +164,30 @@ button:hover{
 
         <select name="place" required>
 
-            <option value="">
-                Select Place
-            </option>
+            <option value="">Select Place</option>
 
-            <option value="Bengaluru">
-                Bengaluru
-            </option>
+            <option value="Bengaluru">Bengaluru</option>
 
-            <option value="Mysore">
-               Mysore
-            </option>
+            <option value="Mysore">Mysore</option>
 
-            <option value="Tumkur">
-                Tumkur
-            </option>
+            <option value="Tumkur">Tumkur</option>
 
-            <option value="Hubli">
-                Hubli
-            </option>
+            <option value="Hubli">Hubli</option>
 
-            <option value="Shivamogga">
-                Shivamogga
-            </option>
-            
-            <option value="Mangaluru">
-                Mangaluru
-            </option>
-            <option value="Karwar">
-                Karwar
-            </option>
-            <option value="Haveri">
-                Haveri
-            </option>
+            <option value="Shivamogga">Shivamogga</option>
+
+            <option value="Mangaluru">Mangaluru</option>
+
+            <option value="Karwar">Karwar</option>
+
+            <option value="Haveri">Haveri</option>
 
         </select>
 
     </div>
 
+
+    <!-- Email -->
 
     <div class="row">
 
@@ -195,6 +201,8 @@ button:hover{
 
     </div>
 
+
+    <!-- Password -->
 
     <div class="row">
 
@@ -210,6 +218,8 @@ button:hover{
     </div>
 
 
+    <!-- Phone -->
+
     <div class="row">
 
         <label>Phone Number</label>
@@ -224,6 +234,8 @@ button:hover{
     </div>
 
 
+    <!-- Fees -->
+
     <div class="row">
 
         <label>Fees</label>
@@ -235,36 +247,19 @@ button:hover{
                required>
 
     </div>
-    <tr>
 
-<td><b>Payment Status</b></td>
 
-<td>
-
-<span th:if="${student.paymentStatus=='PAID'}"
-      style="color:green;font-weight:bold;">
-    PAID
-</span>
-
-<span th:if="${student.paymentStatus=='PENDING'}"
-      style="color:red;font-weight:bold;">
-    PENDING
-</span>
-
-</td>
-
-</tr>
-
+    <!-- Register Button -->
 
     <button type="submit">
-        Register
-    </button>
 
+        Register
+
+    </button>
 
 </form>
 
 </div>
-
 
 <script>
 
@@ -284,6 +279,6 @@ document.querySelector("form").addEventListener("submit", function(event){
 
 </script>
 
-
 </body>
+
 </html>

@@ -10,6 +10,11 @@ import org.springframework.stereotype.Service;
 import com.google.StudentManagementSystem.entity.Student;
 import com.google.StudentManagementSystem.repository.StudentRepository;
 
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
 @Service
 public class StudentService {
 	 @Autowired
@@ -45,6 +50,15 @@ public class StudentService {
 
 	        return studentRepository.findByEmailAndPassword(email, password);
 
+	    }
+	    
+	    
+	    //pagination
+	    public Page<Student> getStudentsByPage(int pageNo, int pageSize) {
+
+	        Pageable pageable = PageRequest.of(pageNo, pageSize);
+
+	        return studentRepository.findAll(pageable);
 	    }
 
 }

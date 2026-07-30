@@ -26,6 +26,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.data.domain.Page;
 
 
 
@@ -47,11 +48,23 @@ public class StudentController {
 
 		return "redirect:/students";
 	}
+	//view students
 	@GetMapping("/students")
-	public String viewStudents(Model model) {
+	public String viewStudents(
+	        @RequestParam(defaultValue = "0") int page,
+	        @RequestParam(defaultValue = "5") int size,
+	        Model model) {
 
-	    model.addAttribute("students",
-	            studentService.getAllStudents());
+	    Page<Student> studentPage =
+	            studentService.getStudentsByPage(page, size);
+
+	    model.addAttribute("students", studentPage.getContent());
+
+	    model.addAttribute("currentPage", page);
+
+	    model.addAttribute("totalPages", studentPage.getTotalPages());
+
+	    model.addAttribute("pageSize", size);
 
 	    return "viewstudents";
 	}
