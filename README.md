@@ -111,6 +111,7 @@ The application starts successfully with:
 -Delete and Edit info about each Student
 -Payment Status(Pending/Paid)
 -Student can download the details via pdf or xl format
+--pagination
 
 ## Author
 
