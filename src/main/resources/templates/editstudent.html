@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Edit Student</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:500px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+.row{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Student</h2>
+
+<form th:action="@{/student/update}" method="post">
+
+
+    <input type="hidden"
+           name="id"
+           th:value="${student.id}">
+
+
+    <div class="row">
+        <label>Name</label>
+        <input type="text"
+               name="name"
+               th:value="${student.name}"
+               required>
+    </div>
+
+
+    <div class="row">
+        <label>Date of Birth</label>
+        <input type="date"
+               name="dob"
+               th:value="${student.dob}"
+               required>
+    </div>
+
+
+    <div class="row">
+        <label>Gender</label>
+        <select name="gender" required>
+
+            <option value="Male"
+                    th:selected="${student.gender == 'Male'}">
+                    Male
+            </option>
+
+            <option value="Female"
+                    th:selected="${student.gender == 'Female'}">
+                    Female
+            </option>
+
+            <option value="Other"
+                    th:selected="${student.gender == 'Other'}">
+                    Other
+            </option>
+
+        </select>
+    </div>
+
+
+    <div class="row">
+        <label>Place</label>
+        <select name="place" required>
+
+            <option value="Bengalore"
+                    th:selected="${student.place == 'Bengalore'}">
+                    Bengalore
+            </option>
+
+            <option value=" Mysore"
+                    th:selected="${student.place == 'Mysore'}">
+                    Mysore
+            </option>
+
+            <option value="Mandya"
+                    th:selected="${student.place == 'Mandya'}">
+                    Mandya
+            </option>
+
+            <option value="Shivamogga"
+                    th:selected="${student.place == 'Shivamogga'}">
+                    Shivamogga
+            </option>
+
+            <option value="Thumakuru"
+                    th:selected="${student.place == 'Thumakuru'}">
+                    Thumakuru
+            </option>
+
+        </select>
+    </div>
+
+
+    <div class="row">
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               th:value="${student.email}"
+               required>
+    </div>
+
+
+    <div class="row">
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               th:value="${student.password}"
+               required>
+    </div>
+
+
+    <div class="row">
+        <label>Phone</label>
+        <input type="number"
+               name="phone"
+               th:value="${student.phone}"
+               required>
+    </div>
+
+
+    <div class="row">
+        <label>Fees</label>
+        <input type="number"
+               name="fees"
+               th:value="${student.fees}"
+               required>
+    </div>
+
+
+    <button type="submit">
+        Update Student
+    </button>
+
+
+</form>
+
+</div>
+
+</body>
+
+</html>

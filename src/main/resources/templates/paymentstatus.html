@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Update Payment Status</title>
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+.row {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Update Payment Status</h2>
+
+
+<div class="row">
+
+    <label>Student Name</label>
+
+    <input type="text"
+           th:value="${student.name}"
+           readonly>
+
+</div>
+
+
+<div class="row">
+
+    <label>Email</label>
+
+    <input type="text"
+           th:value="${student.email}"
+           readonly>
+
+</div>
+
+
+<div class="row">
+
+    <label>Fees</label>
+
+    <input type="text"
+           th:value="${student.fees}"
+           readonly>
+
+</div>
+
+
+<form th:action="@{/student/payment/update}"
+      method="post">
+
+
+    <input type="hidden"
+           name="id"
+           th:value="${student.id}">
+
+
+    <div class="row">
+
+        <label>Payment Status</label>
+
+        <select name="paymentStatus" required>
+
+            <option value="PENDING"
+                    th:selected="${student.paymentStatus == 'PENDING'}">
+                Pending
+            </option>
+
+            <option value="PAID"
+                    th:selected="${student.paymentStatus == 'PAID'}">
+                Paid
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <button type="submit">
+        Update Payment Status
+    </button>
+
+
+</form>
+
+</div>
+
+</body>
+
+</html>

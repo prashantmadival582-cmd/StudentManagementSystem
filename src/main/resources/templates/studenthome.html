@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+
+    <style>
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+
+        /* =========================
+           LOGOUT BUTTON
+        ========================= */
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+
+        .logout:hover {
+            background-color: #0056b3;
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 600px;
+            max-width: 90%;
+
+            margin: 40px auto;
+
+            background-color: white;
+
+            padding: 25px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 0 10px gray;
+        }
+
+
+        /* =========================
+           STUDENT DETAILS TABLE
+        ========================= */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+
+        td:first-child {
+            width: 40%;
+            color: #333;
+        }
+
+
+        /* =========================
+           DOWNLOAD SECTION
+        ========================= */
+
+        .download-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+
+        .download-section h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+
+        /* =========================
+           DOWNLOAD BUTTON
+        ========================= */
+
+        .download-btn {
+            display: inline-block;
+
+            color: white;
+
+            padding: 12px 25px;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            font-weight: bold;
+
+            margin: 5px;
+
+            transition: 0.3s;
+        }
+
+
+        /* =========================
+           PDF BUTTON
+        ========================= */
+
+        .pdf-btn {
+            background-color: #dc3545;
+        }
+
+
+        .pdf-btn:hover {
+            background-color: #b02a37;
+        }
+
+
+        /* =========================
+           EXCEL BUTTON
+        ========================= */
+
+        .excel-btn {
+            background-color: #198754;
+        }
+
+
+        .excel-btn:hover {
+            background-color: #146c43;
+        }
+
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================= */
+
+        @media screen and (max-width: 600px) {
+
+            .navbar {
+                padding: 15px;
+            }
+
+
+            .navbar h2 {
+                font-size: 20px;
+            }
+
+
+            .container {
+                width: auto;
+                margin: 20px;
+                padding: 15px;
+            }
+
+
+            td {
+                padding: 8px;
+            }
+
+
+            .download-btn {
+                display: block;
+                margin: 10px auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <div class="navbar">
+
+        <h2>Student Dashboard</h2>
+
+
+        <!-- Logout -->
+
+        <a th:href="@{/}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         STUDENT DETAILS
+    ========================== -->
+
+    <div class="container">
+
+
+        <table>
+
+
+            <!-- Name -->
+
+            <tr>
+
+                <td>
+                    <b>Name</b>
+                </td>
+
+                <td th:text="${student.name}">
+                </td>
+
+            </tr>
+
+
+            <!-- Email -->
+
+            <tr>
+
+                <td>
+                    <b>Email</b>
+                </td>
+
+                <td th:text="${student.email}">
+                </td>
+
+            </tr>
+
+
+            <!-- Date of Birth -->
+
+            <tr>
+
+                <td>
+                    <b>Date of Birth</b>
+                </td>
+
+                <td th:text="${student.dob}">
+                </td>
+
+            </tr>
+
+
+            <!-- Gender -->
+
+            <tr>
+
+                <td>
+                    <b>Gender</b>
+                </td>
+
+                <td th:text="${student.gender}">
+                </td>
+
+            </tr>
+
+
+            <!-- Place -->
+
+            <tr>
+
+                <td>
+                    <b>Place</b>
+                </td>
+
+                <td th:text="${student.place}">
+                </td>
+
+            </tr>
+
+
+            <!-- Phone -->
+
+            <tr>
+
+                <td>
+                    <b>Phone</b>
+                </td>
+
+                <td th:text="${student.phone}">
+                </td>
+
+            </tr>
+
+
+            <!-- Fees -->
+
+            <tr>
+
+                <td>
+                    <b>Fees</b>
+                </td>
+
+                <td th:text="${student.fees}">
+                </td>
+
+            </tr>
+            <tr>
+    <td><b>Payment Status</b></td>
+    <td>
+        <span th:if="${student.paymentStatus == 'PAID'}"
+              style="color:green;font-weight:bold;">
+            PAID
+        </span>
+
+        <span th:if="${student.paymentStatus == 'PENDING'}"
+              style="color:red;font-weight:bold;">
+            PENDING
+        </span>
+    </td>
+</tr>
+
+
+        </table>
+        
+
+
+
+        <!-- =========================
+             DOWNLOAD SECTION
+        ========================== -->
+
+        <div class="download-section">
+
+
+            <h3>
+                Download Student Details
+            </h3>
+
+
+            <!-- =========================
+                 DOWNLOAD PDF
+            ========================== -->
+
+            <a th:href="@{/student/download/pdf/{id}(id=${student.id})}"
+               class="download-btn pdf-btn">
+
+                Download PDF
+
+            </a>
+
+
+
+            <!-- =========================
+                 DOWNLOAD EXCEL
+            ========================== -->
+
+            <a th:href="@{/student/download/excel/{id}(id=${student.id})}"
+               class="download-btn excel-btn">
+
+                Download Excel
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

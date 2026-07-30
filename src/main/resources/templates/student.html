@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:500px;
+    margin:40px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#333;
+    margin-bottom:25px;
+}
+
+.row{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+.radio-group{
+    display:flex;
+    gap:25px;
+    margin-top:8px;
+}
+
+.radio-option{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:normal;
+    cursor:pointer;
+}
+
+.radio-option input{
+    width:auto;
+    margin:0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Registration</h2>
+
+<form th:action="@{/student/save}" method="post">
+
+
+    <div class="row">
+        <label>Name</label>
+        <input type="text"
+               name="name"
+               placeholder="Enter Student Name"
+               pattern="[A-Za-z ]{3,30}"
+               title="Name should contain only letters and minimum 3 characters"
+               required>
+    </div>
+
+
+    <div class="row">
+        <label>Date of Birth</label>
+        <input type="date"
+               name="dob"
+               max="2026-07-18"
+               required>
+    </div>
+
+
+  <div class="row">
+
+    <label>Gender</label>
+
+    <div class="radio-group">
+
+        <label class="radio-option">
+            <input type="radio" name="gender" value="Male" required>
+            Male
+        </label>
+
+        <label class="radio-option">
+            <input type="radio" name="gender" value="Female">
+            Female
+        </label>
+
+        <label class="radio-option">
+            <input type="radio" name="gender" value="Other">
+            Other
+        </label>
+
+    </div>
+
+</div>
+
+
+    <div class="row">
+
+        <label>Place</label>
+
+        <select name="place" required>
+
+            <option value="">
+                Select Place
+            </option>
+
+            <option value="Bengaluru">
+                Bengaluru
+            </option>
+
+            <option value="Mysore">
+               Mysore
+            </option>
+
+            <option value="Tumkur">
+                Tumkur
+            </option>
+
+            <option value="Hubli">
+                Hubli
+            </option>
+
+            <option value="Shivamogga">
+                Shivamogga
+            </option>
+            
+            <option value="Mangaluru">
+                Mangaluru
+            </option>
+            <option value="Karwar">
+                Karwar
+            </option>
+            <option value="Haveri">
+                Haveri
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div class="row">
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+               required>
+
+    </div>
+
+
+    <div class="row">
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               minlength="6"
+               maxlength="15"
+               required>
+
+    </div>
+
+
+    <div class="row">
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+               name="phone"
+               placeholder="Enter Phone Number"
+               pattern="[0-9]{10}"
+               title="Phone number must contain exactly 10 digits"
+               required>
+
+    </div>
+
+
+    <div class="row">
+
+        <label>Fees</label>
+
+        <input type="number"
+               name="fees"
+               placeholder="Enter Fees Amount"
+               min="0"
+               required>
+
+    </div>
+    <tr>
+
+<td><b>Payment Status</b></td>
+
+<td>
+
+<span th:if="${student.paymentStatus=='PAID'}"
+      style="color:green;font-weight:bold;">
+    PAID
+</span>
+
+<span th:if="${student.paymentStatus=='PENDING'}"
+      style="color:red;font-weight:bold;">
+    PENDING
+</span>
+
+</td>
+
+</tr>
+
+
+    <button type="submit">
+        Register
+    </button>
+
+
+</form>
+
+</div>
+
+
+<script>
+
+document.querySelector("form").addEventListener("submit", function(event){
+
+    let phone = document.querySelector("[name='phone']").value;
+
+    if(phone.length !== 10){
+
+        alert("Phone number must be exactly 10 digits");
+
+        event.preventDefault();
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>
